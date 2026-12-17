@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.16</version>
+        <!--
+            去哪里找父 POM 文件
+            这里写成空标签 <relativePath/>，意思是：禁止去本地上级目录查找
+            直接按坐标（org.springframework.boot:spring-boot-starter-parent:3.5.16）从本地仓库 ~/.m2 或远程仓库下载/解析。
+        -->
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.xinb</groupId>
+    <artifactId>xinb-mini</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>xinb-mini</name>
+    <description>xinb-mini</description>
+
+    <properties>
+        <java.version>17</java.version>
+
+        <druid.version>1.2.28</druid.version>
+        <pagehelper.version>2.1.1</pagehelper.version>
+        <mybatis-spring-boot.version>3.0.5</mybatis-spring-boot.version>
+        <jjwt.version>0.9.1</jjwt.version>
+        <kaptcha.version>2.3.3</kaptcha.version>
+        <fastjson2.version>2.0.61</fastjson2.version>
+        <commons-io.version>2.16.1</commons-io.version>
+        <poi.version>5.2.5</poi.version>
+        <velocity.version>2.3</velocity.version>
+        <oshi.version>6.4.13</oshi.version>
+    </properties>
+    <!-- ③ 只声明「Spring Boot 不管理」的依赖版本（真正引入在下面的 dependencies） -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid-spring-boot-3-starter</artifactId>
+                <version>${druid.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis-spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>pro.fessional</groupId>
+                <artifactId>kaptcha</artifactId>
+                <version>${kaptcha.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.velocity</groupId>
+                <artifactId>velocity-engine-core</artifactId>
+                <version>${velocity.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.oshi</groupId>
+                <artifactId>oshi-core</artifactId>
+                <version>${oshi.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-enforcer-plugin</artifactId><version>3.4.1</version></plugin>
+                <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+                <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
+                <plugin><groupId>org.jacoco</groupId><artifactId>jacoco-maven-plugin</artifactId><version>0.8.12</version></plugin>
+            </plugins>
+        </pluginManagement>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId><artifactId>maven-enforcer-plugin</artifactId>
+                <executions><execution><id>enforce</id><goals><goal>enforce</goal></goals>
+                    <configuration><rules>
+                        <requireJavaVersion><version>[17,)</version></requireJavaVersion>
+                        <requireMavenVersion><version>[3.9.9,)</version></requireMavenVersion>
+                        <banDynamicVersions/>
+                        <requirePluginVersions>
+                            <banMavenDefaults>false</banMavenDefaults>
+                        </requirePluginVersions>
+                        <requireUpperBoundDeps/>
+                        <dependencyConvergence/>
+                    </rules></configuration>
+                </execution></executions>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

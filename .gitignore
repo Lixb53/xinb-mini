@@ -1,0 +1,18 @@
+# .gitignore
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar   # 若用 bin 型 wrapper 必须放行
+.idea/
+*.iml
+*.iws
+.vscode/
+.env
+deploy/env/*.env
+!deploy/env/*.env.example
+uploadPath/
+logs/
+dumps/
+dist/
+node_modules/
+.DS_Store
